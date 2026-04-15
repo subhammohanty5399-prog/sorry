@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💌</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: black;
+  overflow: hidden;
+}
+
+/* Landing Page */
+#landing {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+button {
+  padding: 20px 40px;
+  font-size: 20px;
+  border-radius: 40px;
+  border: none;
+  background: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* Apology Page */
+#main {
+  display: none;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  background: radial-gradient(circle, #111 0%, #000 100%);
+  overflow: hidden;
+}
+
+/* Video */
+video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  max-width: 90vw;
+  max-height: 80vh;
+
+  width: auto;
+  height: auto;
+
+  border-radius: 20px;
+  z-index: 2;
+  box-shadow: 0 0 40px rgba(255,255,255,0.2);
+}
+
+/* Stars */
+.stars {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: url('https://www.transparenttextures.com/patterns/stardust.png');
+  animation: moveStars 60s linear infinite;
+  opacity: 0.4;
+}
+
+@keyframes moveStars {
+  from { transform: translate(0,0); }
+  to { transform: translate(-400px,-400px); }
+}
+
+/* Lilies overlay */
+.flowers {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: url('https://pngimg.com/uploads/lily/lily_PNG31.png') repeat;
+  background-size: 120px;
+  opacity: 0.08;
+  animation: floatFlowers 30s linear infinite;
+}
+
+@keyframes floatFlowers {
+  from { background-position: 0 0; }
+  to { background-position: 300px 300px; }
+}
+
+/* Text overlay */
+.text {
+  position: absolute;
+  top: 15%;
+  width: 100%;
+  text-align: center;
+  color: white;
+  font-size: 28px;
+  opacity: 0;
+  animation: fadeText 3s ease forwards;
+}
+
+@keyframes fadeText {
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="landing">
+  <button onclick="openPage()">Open for my apology 💌</button>
+</div>
+
+<div id="main">
+  <div class="stars"></div>
+  <div class="flowers"></div>
+
+    <video id="video" controls>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+
+</div>
+
+<script>
+function openPage() {
+  document.getElementById("landing").style.display = "none";
+  document.getElementById("main").style.display = "block";
+
+  let vid = document.getElementById("video");
+
+  setTimeout(() => {
+    vid.play();
+  }, 500);
+
+  // Change text after few seconds
+  setTimeout(() => {
+    document.getElementById("text1").innerText =
+      "You deserve only respect... always.";
+  }, 5000);
+
+  setTimeout(() => {
+    document.getElementById("text1").innerText =
+      "This is not just an apology...";
+  }, 10000);
+
+  setTimeout(() => {
+    document.getElementById("text1").innerText =
+      "It's how much you truly matter to me.";
+  }, 15000);
+}
+</script>
+
+</body>
+</html>
